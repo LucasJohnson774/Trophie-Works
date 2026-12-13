@@ -1,0 +1,837 @@
+
+/* =====================================================
+   TROPHY WEBSITE - MAIN STYLESHEET
+   ===================================================== */
+
+
+/* =====================================================
+   SECTION 1: COLOR PALETTE
+   ===================================================== */
+
+:root {
+    --color-primary: #D4AF37;
+    --color-gold-light: #F2D675;
+    --color-gold-dark: #AA8625;
+
+    --color-background: #FFFFFF;
+    --color-surface: #F8F6F0;
+    --color-surface-light: #FFFDF7;
+
+    --color-text: #222222;
+    --color-text-muted: #666666;
+
+    --color-border: #E5DCC5;
+    --color-white: #FFFFFF;
+
+    --page-width: 1200px;
+    --section-spacing: 80px;
+    --border-radius: 10px;
+}
+
+
+/* =====================================================
+   SECTION 2: GENERAL SETTINGS
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+section {
+    width: 100%;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+}
+
+
+/* =====================================================
+   SECTION 3: REUSABLE ELEMENTS
+   ===================================================== */
+
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: var(--border-radius);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.25s ease;
+    cursor: pointer;
+}
+
+.button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border: 1px solid var(--color-primary);
+}
+
+.button-primary:hover {
+    background-color: var(--color-gold-light);
+    border-color: var(--color-gold-light);
+    transform: translateY(-3px);
+}
+
+.button-secondary {
+    border: 1px solid var(--color-primary);
+    color: var(--color-gold-dark);
+}
+
+.button-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.section-heading > p:last-child {
+    color: var(--color-text-muted);
+}
+
+.section-label {
+    color: var(--color-gold-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   SECTION 4: NAVIGATION BAR
+   ===================================================== */
+
+#site-header {
+    width: 100%;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: var(--page-width);
+    margin: auto;
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-gold-dark);
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-gold-dark);
+}
+
+.cart-link {
+    padding: 9px 15px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    color: var(--color-gold-dark);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.cart-count {
+    margin-left: 5px;
+}
+
+
+/* =====================================================
+   SECTION 5: HERO SECTION
+   ===================================================== */
+
+.hero {
+    max-width: var(--page-width);
+    min-height: 540px;
+    margin: auto;
+    padding: 70px 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: var(--color-gold-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    margin-bottom: 35px;
+    max-width: 420px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 420px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+
+/* =====================================================
+   SECTION 6: FEATURED PRODUCTS
+   ===================================================== */
+
+.featured-products {
+    background-color: var(--color-surface);
+    padding: var(--section-spacing) 30px;
+}
+
+.featured-products .section-heading {
+    max-width: var(--page-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.product-grid {
+    max-width: 900px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.product-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+    padding: 15px;
+    background-color: var(--color-surface-light);
+}
+
+.product-card h3 {
+    font-size: 19px;
+    margin: 20px 20px 8px;
+}
+
+.product-description {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    margin: 0 20px 15px;
+}
+
+.product-price {
+    color: var(--color-gold-dark);
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0 20px 22px;
+}
+
+.section-footer {
+    text-align: center;
+    margin-top: 45px;
+}
+
+
+/* =====================================================
+   SECTION 7: TROPHY SHOWCASE CAROUSEL
+   ===================================================== */
+
+#trophy-showcase {
+    padding: 65px 20px;
+    background: var(--color-background);
+    text-align: center;
+}
+
+#trophy-showcase .section-heading {
+    margin-bottom: 30px;
+}
+
+.trophy-carousel {
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 50px 280px 50px;
+    grid-template-rows: 320px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.trophy-carousel-arrow {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-gold-dark);
+
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.trophy-carousel-arrow:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.trophy-carousel-content {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 280px;
+    height: 320px;
+
+    display: grid;
+    grid-template-rows: 250px 70px;
+    justify-items: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#trophy-previous {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#trophy-next {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.trophy-carousel-image {
+    width: 280px;
+    height: 250px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+#trophy-carousel-image {
+    width: 170px !important;
+    height: 220px !important;
+    min-width: 170px !important;
+    min-height: 220px !important;
+    max-width: 170px !important;
+    max-height: 220px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.trophy-carousel-info {
+    width: 280px;
+    height: 70px;
+    overflow: hidden;
+}
+
+#trophy-carousel-title {
+    font-size: 19px;
+    margin: 3px 0;
+}
+
+#trophy-carousel-description {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+#trophy-current-number {
+    color: var(--color-gold-dark);
+    font-weight: bold;
+}
+
+.trophy-carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.trophy-carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-border);
+    cursor: pointer;
+}
+
+.trophy-carousel-indicators button.active {
+    background: var(--color-primary);
+}
+
+
+/* =====================================================
+   SECTION 8: WHY CHOOSE US
+   ===================================================== */
+
+.features {
+    max-width: var(--page-width);
+    margin: auto;
+    padding: var(--section-spacing) 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 35px 25px;
+    transition: 0.25s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--color-primary);
+}
+
+.feature-card h3 {
+    color: var(--color-gold-dark);
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   SECTION 9: FULL COLLECTION
+   ===================================================== */
+
+.collection {
+    background-color: var(--color-surface);
+    padding: var(--section-spacing) 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.collection-image {
+    width: 100%;
+    max-width: 550px;
+    height: 380px;
+    margin-left: auto;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--color-surface-light);
+}
+
+.collection-content {
+    max-width: 500px;
+}
+
+.collection-content h2 {
+    font-size: 38px;
+    margin: 15px 0 20px;
+}
+
+.collection-content > p:not(.section-label) {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+}
+
+.collection-content .button {
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   SECTION 10: FINAL CALL TO ACTION
+   ===================================================== */
+
+.call-to-action {
+    text-align: center;
+    padding: 100px 30px;
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-border);
+}
+
+.call-to-action h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.call-to-action p {
+    color: var(--color-text-muted);
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+   SECTION 11: FOOTER
+   ===================================================== */
+
+#site-footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 60px 30px 20px;
+}
+
+.footer-content {
+    max-width: var(--page-width);
+    margin: auto;
+    margin-bottom: 45px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+}
+
+.footer-brand h3 {
+    color: var(--color-gold-dark);
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h4 {
+    color: var(--color-gold-dark);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: var(--color-text-muted);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-gold-dark);
+}
+
+.footer-bottom {
+    max-width: var(--page-width);
+    margin: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   SECTION 12: TABLET RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 850px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .collection {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .collection-image {
+        margin: auto;
+        max-width: 100%;
+    }
+
+    .collection-content {
+        max-width: 100%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =====================================================
+   SECTION 13: MOBILE RESPONSIVENESS
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        gap: 8px;
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .collection-content h2 {
+        font-size: 30px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    :root {
+        --section-spacing: 55px;
+    }
+
+    /* Mobile carousel */
+
+    #trophy-showcase {
+        padding: 40px 10px;
+    }
+
+    .trophy-carousel {
+        max-width: 350px;
+        height: 280px;
+        grid-template-columns: 35px 220px 35px;
+        grid-template-rows: 280px;
+        gap: 5px;
+    }
+
+    .trophy-carousel-content {
+        width: 220px;
+        height: 280px;
+        grid-template-rows: 220px 60px;
+    }
+
+    .trophy-carousel-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    #trophy-carousel-image {
+        width: 145px !important;
+        height: 190px !important;
+        min-width: 145px !important;
+        min-height: 190px !important;
+        max-width: 145px !important;
+        max-height: 190px !important;
+    }
+
+    .trophy-carousel-info {
+        width: 220px;
+        height: 60px;
+    }
+
+    .trophy-carousel-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 20px;
+    }
+
+    #trophy-carousel-title {
+        font-size: 16px;
+    }
+
+    #trophy-carousel-description {
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================================
+   SECTION 14: SMALL MOBILE SCREENS
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+    .trophy-carousel {
+        grid-template-columns: 30px 190px 30px;
+        max-width: 260px;
+    }
+
+    .trophy-carousel-content {
+        width: 190px;
+    }
+
+    .trophy-carousel-image {
+        width: 190px;
+    }
+
+    .trophy-carousel-info {
+        width: 190px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}

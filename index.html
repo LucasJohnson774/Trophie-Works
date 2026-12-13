@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Brand | Fantasy Football Trophies</title>
+
+    <meta name="description" content="Unique fantasy football trophy collections for champions, losers, and everyone in between.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =================================
+         SECTION 1: NAVIGATION
+    ================================== -->
+
+    <header id="site-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/Icon.png" alt="Business Logo">
+                <span>TrophiesForDays</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <a href="cart.html" class="cart-link">
+                Cart
+                <span class="cart-count">0</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+<!-- =================================
+     SECTION 2: HERO
+================================== -->
+
+<section id="hero-section" class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+            THE ULTIMATE FANTASY FOOTBALL TROPHIES
+        </p>
+
+        <h1>LAST PLACE DESERVES SOMETHING SPECIAL.</h1>
+
+        <p class="hero-description">
+            Six unique trophies. Two collections.
+            Something for everyone in your fantasy league.
+        </p>
+
+        <a href="#featured-section" class="button button-primary">
+            EXPLORE THE COLLECTIONS
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="images/products/FullSet.jpg"
+            alt="Complete fantasy football trophy collection"
+        >
+
+    </div>
+
+</section>
+
+        <!-- =================================
+             SECTION 3: TWO COLLECTIONS
+        ================================== -->
+
+        <section id="featured-section" class="featured-products">
+
+            <div class="section-heading">
+
+                <p class="section-label">CHOOSE YOUR COLLECTION</p>
+
+                <h2>TWO WAYS TO MAKE HISTORY.</h2>
+
+                <p>
+                    Whether you're celebrating the winners
+                    or the entire league, we've got you covered.
+                </p>
+
+            </div>
+
+
+            <div class="product-grid">
+
+                <!-- TOP THREE COLLECTION -->
+
+                <article class="product-card">
+
+                    <a href="topthree.html">
+
+                        <img
+                            src="images/products/TopThree.jpg"
+                            alt="Top Three fantasy football trophy collection"
+                        >
+
+                        <h3>The Top Three Trophy Set</h3>
+
+                    </a>
+
+                    <p class="product-description">
+                        Celebrate the three best teams in your
+                        fantasy league with a trophy for every
+                        podium position.
+                    </p>
+
+                    <p class="product-price">Coming Soon</p>
+
+                    <a href="topthree.html" class="button button-secondary">
+                        EXPLORE TOP THREE
+                    </a>
+
+                </article>
+
+
+                <!-- COMPLETE COLLECTION -->
+
+                <article class="product-card">
+
+                    <a href="fullset.html">
+
+                        <img
+                            src="images/products/FullSet.jpg"
+                            alt="Complete six-trophy fantasy football collection"
+                        >
+
+                        <h3>The Complete Trophy Set</h3>
+
+                    </a>
+
+                    <p class="product-description">
+                        All six trophies in one collection.
+                        Celebrate the champions, the lucky,
+                        the cursed, and everyone in between.
+                    </p>
+
+                    <p class="product-price">Coming Soon</p>
+
+                    <a href="fullset.html" class="button button-secondary">
+                        EXPLORE FULL SET
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SECTION 4: TROPHY CAROUSEL
+        ================================== -->
+
+        <section id="trophy-showcase" class="trophy-showcase">
+
+            <div class="section-heading">
+
+                <p class="section-label">MEET THE TROPHIES</p>
+
+                <h2>SIX TROPHIES. SIX STORIES.</h2>
+
+                <p>
+                    Every fantasy league has its champions,
+                    its lucky teams, and its disasters.
+                    Meet the trophies that celebrate them all.
+                </p>
+
+            </div>
+
+
+            <!-- CAROUSEL -->
+
+            <div class="trophy-carousel">
+
+                <!-- PREVIOUS BUTTON -->
+
+                <button
+                    type="button"
+                    class="trophy-carousel-arrow"
+                    id="trophy-previous"
+                    aria-label="Previous trophy"
+                >
+                    &#10094;
+                </button>
+
+
+                <!-- TROPHY DISPLAY -->
+
+                <div class="trophy-carousel-content">
+
+                    <div class="trophy-carousel-image">
+
+                        <img
+                            id="trophy-carousel-image"
+                            src="images/products/FirstPlaceTrophie.jpg"
+                            alt="First Place Trophy"
+                        >
+
+                    </div>
+
+
+                    <div class="trophy-carousel-info">
+
+                        <p class="section-label">
+                            TROPHY <span id="trophy-current-number">1</span> OF 6
+                        </p>
+
+                        <h3 id="trophy-carousel-title">
+                            1st Place Trophy
+                        </h3>
+
+                        <p id="trophy-carousel-description">
+                            The ultimate reward for winning your fantasy league.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NEXT BUTTON -->
+
+                <button
+                    type="button"
+                    class="trophy-carousel-arrow"
+                    id="trophy-next"
+                    aria-label="Next trophy"
+                >
+                    &#10095;
+                </button>
+
+            </div>
+
+
+            <!-- CAROUSEL INDICATORS -->
+
+            <div
+                class="trophy-carousel-indicators"
+                id="trophy-carousel-indicators"
+                aria-label="Trophy selection"
+            >
+
+                <button type="button" aria-label="Show trophy 1" class="trophy-carousel-indicator active"></button>
+                <button type="button" aria-label="Show trophy 2" class="trophy-carousel-indicator"></button>
+                <button type="button" aria-label="Show trophy 3" class="trophy-carousel-indicator"></button>
+                <button type="button" aria-label="Show trophy 4" class="trophy-carousel-indicator"></button>
+                <button type="button" aria-label="Show trophy 5" class="trophy-carousel-indicator"></button>
+                <button type="button" aria-label="Show trophy 6" class="trophy-carousel-indicator"></button>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             SECTION 6: COMPLETE COLLECTION
+        ================================== -->
+
+        <section id="collection-section" class="collection">
+
+            <div class="collection-image">
+
+                <img
+                    src="images/products/FullSet.jpg"
+                    alt="All six fantasy football trophies"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <div class="collection-content">
+
+                <p class="section-label">THE COMPLETE EXPERIENCE</p>
+
+                <h2>ONE LEAGUE. SIX TROPHIES.</h2>
+
+                <p>
+                    Celebrate first, second, and third place.
+                    Give last place something to remember.
+                    Reward the lucky and recognize the unlucky.
+                </p>
+
+                <p>
+                    The Complete Trophy Set brings all six
+                    unique designs together in one collection.
+                </p>
+
+                <a href="fullset.html" class="button button-primary">
+                    EXPLORE THE COMPLETE SET
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SECTION 7: FINAL CALL TO ACTION
+        ================================== -->
+
+        <section id="cta-section" class="call-to-action">
+
+            <h2>MAKE YOUR LEAGUE LEGENDARY.</h2>
+
+            <p>The season ends. The trophies stay.</p>
+
+            <a href="#featured-section" class="button button-primary">
+                EXPLORE THE COLLECTIONS
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         SECTION 8: FOOTER
+    ================================== -->
+
+    <footer id="site-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h3>YOUR BRAND</h3>
+
+                <p>
+                    Unique trophies for unforgettable leagues.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>EXPLORE</h4>
+
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>CUSTOMER SUPPORT</h4>
+
+                <a href="shipping.html">Shipping Information</a>
+                <a href="returns.html">Returns</a>
+                <a href="contact.html">Get Help</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 YOUR BRAND. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

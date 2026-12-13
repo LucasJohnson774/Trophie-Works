@@ -1,0 +1,357 @@
+
+/* =========================================
+   FULL SET PAGE - COLOR SETTINGS
+========================================= */
+
+:root {
+    --fullset-gold: #D4AF37;
+    --fullset-gold-light: #F2D675;
+    --fullset-gold-dark: #AA8625;
+
+    --fullset-background: #FFFFFF;
+    --fullset-surface: #F8F6F0;
+
+    --fullset-text: #222222;
+    --fullset-muted: #666666;
+
+    --fullset-border: #E5DCC5;
+
+    --fullset-width: 1200px;
+}
+
+
+/* =========================================
+   GENERAL PAGE SETTINGS
+========================================= */
+
+.fullset-page {
+    background-color: var(--fullset-background);
+    color: var(--fullset-text);
+    min-height: 100vh;
+}
+
+.fullset-container {
+    width: 90%;
+    max-width: var(--fullset-width);
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   PRODUCT SECTION
+========================================= */
+
+.fullset-product {
+    padding: 70px 0;
+}
+
+.fullset-product-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.fullset-image-container {
+    background-color: var(--fullset-surface);
+    border: 1px solid var(--fullset-border);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fullset-main-image {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.fullset-info {
+    padding-top: 10px;
+}
+
+.fullset-label {
+    color: var(--fullset-gold-dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.fullset-title {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.fullset-description {
+    color: var(--fullset-muted);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.fullset-price {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--fullset-gold-dark);
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+.fullset-details {
+    border-top: 1px solid var(--fullset-border);
+    border-bottom: 1px solid var(--fullset-border);
+    padding: 22px 0;
+    margin-bottom: 25px;
+}
+
+.fullset-details h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.fullset-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fullset-details li {
+    padding: 8px 0;
+    color: var(--fullset-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fullset-details li::before {
+    content: "✓";
+    color: var(--fullset-gold-dark);
+    font-weight: bold;
+}
+
+
+/* =========================================
+   QUANTITY SELECTOR
+========================================= */
+
+.fullset-quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fullset-quantity label {
+    font-weight: 600;
+}
+
+.fullset-quantity input {
+    width: 75px;
+    padding: 12px;
+    border: 1px solid var(--fullset-border);
+    border-radius: 6px;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+/* =========================================
+   ADD TO CART BUTTON
+========================================= */
+
+.fullset-add-cart {
+    width: 100%;
+    padding: 17px 25px;
+    background-color: var(--fullset-gold);
+    color: #222222;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.fullset-add-cart:hover {
+    background-color: var(--fullset-gold-light);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   SHIPPING INFORMATION
+========================================= */
+
+.fullset-shipping {
+    margin-top: 25px;
+    padding: 18px;
+    background-color: var(--fullset-surface);
+    border-radius: 8px;
+    border: 1px solid var(--fullset-border);
+}
+
+.fullset-shipping p {
+    color: var(--fullset-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   COLLECTION DETAILS SECTION
+========================================= */
+
+.fullset-collection {
+    padding: 75px 0;
+    background-color: var(--fullset-surface);
+}
+
+.fullset-section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.fullset-section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.fullset-section-heading p {
+    color: var(--fullset-muted);
+}
+
+
+/* =========================================
+   TROPHY GRID
+========================================= */
+
+.fullset-trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.fullset-trophy-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--fullset-border);
+    border-radius: 9px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.fullset-trophy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.fullset-trophy-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.fullset-trophy-card p {
+    color: var(--fullset-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   FINAL CALL TO ACTION
+========================================= */
+
+.fullset-bottom {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.fullset-bottom h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.fullset-bottom p {
+    color: var(--fullset-muted);
+    margin-bottom: 25px;
+}
+
+.fullset-back-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: var(--fullset-gold);
+    color: #222222;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.fullset-back-button:hover {
+    background-color: var(--fullset-gold-light);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .fullset-product-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .fullset-trophy-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - PHONES
+========================================= */
+
+@media (max-width: 550px) {
+
+    .fullset-product {
+        padding: 40px 0;
+    }
+
+    .fullset-title {
+        font-size: 32px;
+    }
+
+    .fullset-trophy-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fullset-section-heading h2 {
+        font-size: 25px;
+    }
+
+}

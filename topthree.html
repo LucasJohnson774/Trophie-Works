@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Top Three Trophy Set | Your Brand</title>
+
+    <meta name="description" content="Celebrate the top three teams in your fantasy football league with our unique trophy collection.">
+
+
+    <!-- =================================================
+         SECTION 1: CSS STYLES
+    ================================================== -->
+
+    <style>
+
+        /* =============================================
+           1. COLOR PALETTE
+        ============================================= */
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F2D675;
+            --gold-dark: #AA8625;
+
+            --background: #FFFFFF;
+            --surface: #F8F6F0;
+            --surface-light: #FFFDF7;
+
+            --text: #222222;
+            --text-muted: #666666;
+
+            --border: #E5DCC5;
+
+            --page-width: 1100px;
+            --radius: 10px;
+        }
+
+
+        /* =============================================
+           2. GENERAL STYLES
+        ============================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: var(--page-width);
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        .section-label {
+            color: var(--gold-dark);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+
+        /* =============================================
+           3. NAVIGATION
+        ============================================= */
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: var(--background);
+        }
+
+        .navbar {
+            max-width: var(--page-width);
+            margin: auto;
+            padding: 18px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--gold-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-dark);
+        }
+
+
+        /* =============================================
+           4. BUTTONS
+        ============================================= */
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+
+            border-radius: var(--radius);
+
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .button-primary {
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--text);
+        }
+
+        .button-primary:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            border: 1px solid var(--gold);
+            color: var(--gold-dark);
+        }
+
+        .button-secondary:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+
+        /* =============================================
+           5. PRODUCT HERO
+        ============================================= */
+
+        .product-hero {
+            max-width: var(--page-width);
+            margin: auto;
+            padding: 65px 25px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 430px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--gold-dark);
+            margin-bottom: 25px;
+        }
+
+        .product-note {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+
+        /* =============================================
+           6. PRODUCT FEATURES
+        ============================================= */
+
+        .product-features {
+            background: var(--surface);
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin: 10px 0 15px;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .trophy-grid {
+            max-width: 950px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .trophy-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+
+        .trophy-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .trophy-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            padding: 15px;
+            background: var(--surface-light);
+        }
+
+        .trophy-card h3 {
+            font-size: 18px;
+            margin: 18px 10px 5px;
+        }
+
+        .trophy-card p {
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 0 15px 20px;
+        }
+
+
+        /* =============================================
+           7. CALL TO ACTION
+        ============================================= */
+
+        .final-cta {
+            text-align: center;
+            padding: 75px 25px;
+        }
+
+        .final-cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .final-cta p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+
+        /* =============================================
+           8. FOOTER
+        ============================================= */
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+
+        /* =============================================
+           9. MOBILE RESPONSIVENESS
+        ============================================= */
+
+        @media (max-width: 750px) {
+
+            .product-hero {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                padding-top: 35px;
+            }
+
+            .product-image {
+                height: 320px;
+            }
+
+            .trophy-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .product-image {
+                height: 270px;
+            }
+
+            .product-info h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         SECTION 2: NAVIGATION
+    ================================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                YOUR BRAND
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#featured-section">Collections</a>
+                <a href="index.html#trophy-showcase">Our Trophies</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- =================================================
+             SECTION 3: MAIN PRODUCT
+        ================================================== -->
+
+        <section class="product-hero">
+
+            <div class="product-image">
+
+                <img
+                    src="images/products/TopThree.jpg"
+                    alt="Top Three fantasy football trophy collection"
+                >
+
+            </div>
+
+
+            <div class="product-info">
+
+                <p class="section-label">
+                    THE TOP THREE COLLECTION
+                </p>
+
+                <h1>The Top Three Trophy Set</h1>
+
+                <p class="product-description">
+                    Reward the best of the best in your fantasy
+                    football league.
+
+                    The Top Three Trophy Set includes three
+                    unique awards designed to celebrate the
+                    league's top finishers.
+                </p>
+
+                <p class="product-price">
+                    Coming Soon
+                </p>
+
+                <button
+                    class="button button-primary"
+                    id="checkout-button"
+                    type="button"
+                >
+                    COMING SOON
+                </button>
+
+                <p class="product-note">
+                    Pricing and checkout will be available soon.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SECTION 4: INCLUDED TROPHIES
+        ================================================== -->
+
+        <section class="product-features">
+
+            <p class="section-label">
+                WHAT'S INCLUDED
+            </p>
+
+            <h2 class="section-title">
+                THREE PLACES. THREE TROPHIES.
+            </h2>
+
+            <p class="section-description">
+                Every position on the podium deserves
+                recognition. Here's what comes in the set.
+            </p>
+
+
+            <div class="trophy-grid">
+
+
+                <!-- FIRST PLACE -->
+
+                <article class="trophy-card">
+
+                    <img
+                        src="images/products/FirstPlaceTrophie.jpg"
+                        alt="First place fantasy football trophy"
+                        loading="lazy"
+                    >
+
+                    <h3>1st Place</h3>
+
+                    <p>
+                        The ultimate reward for winning
+                        your fantasy football league.
+                    </p>
+
+                </article>
+
+
+                <!-- SECOND PLACE -->
+
+                <article class="trophy-card">
+
+                    <img
+                        src="images/products/SecondPlaceTrophie.jpg"
+                        alt="Second place fantasy football trophy"
+                        loading="lazy"
+                    >
+
+                    <h3>2nd Place</h3>
+
+                    <p>
+                        For the team that made it all the
+                        way to the championship.
+                    </p>
+
+                </article>
+
+
+                <!-- THIRD PLACE -->
+
+                <article class="trophy-card">
+
+                    <img
+                        src="images/products/ThirdPlaceTrophie.jpg"
+                        alt="Third place fantasy football trophy"
+                        loading="lazy"
+                    >
+
+                    <h3>3rd Place</h3>
+
+                    <p>
+                        A podium finish worth celebrating.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SECTION 5: FINAL CTA
+        ================================================== -->
+
+        <section class="final-cta">
+
+            <h2>READY TO REWARD YOUR LEAGUE?</h2>
+
+            <p>
+                Make every finish worth remembering.
+            </p>
+
+            <a
+                href="index.html"
+                class="button button-secondary"
+            >
+                BACK TO HOMEPAGE
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =================================================
+         SECTION 6: FOOTER
+    ================================================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 YOUR BRAND. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =================================================
+         SECTION 7: JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+        // =============================================
+        // PRODUCT PAGE SETTINGS
+        // =============================================
+
+        const PRODUCT_SETTINGS = {
+
+            productName: "The Top Three Trophy Set",
+
+            checkoutAvailable: false
+
+        };
+
+
+        // =============================================
+        // CHECKOUT BUTTON
+        // =============================================
+
+        const checkoutButton =
+            document.getElementById("checkout-button");
+
+
+        checkoutButton.addEventListener("click", function () {
+
+            if (!PRODUCT_SETTINGS.checkoutAvailable) {
+
+                alert("The Top Three Trophy Set is coming soon!");
+
+                return;
+
+            }
+
+            // Stripe Checkout will be connected here later.
+
+        });
+
+    </script>
+
+</body>
+
+</html>
