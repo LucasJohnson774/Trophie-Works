@@ -3,12 +3,10 @@
    FULL SET PAGE - PRODUCT SETTINGS
 ========================================= */
 
-// Product information
 const FULLSET_PRODUCT = {
-    id: "complete-collection",
-    name: "Complete Fantasy Football Trophy Set",
-    price: 0, // CHANGE THIS when you decide your price
-    image: "images/products/fullSet.jpg"
+    collection: "fullset",
+    name: "Full Set Trophy Collection",
+    price: 49.99
 };
 
 
@@ -22,7 +20,7 @@ const fullsetMessage = document.getElementById("fullset-message");
 
 
 /* =========================================
-   QUANTITY SELECTOR
+   GET QUANTITY
 ========================================= */
 
 function getFullsetQuantity() {
@@ -31,11 +29,10 @@ function getFullsetQuantity() {
         return 1;
     }
 
-    const quantity = parseInt(fullsetQuantity.value, 10);
+    const quantity = Number(fullsetQuantity.value);
 
-    // Prevent invalid quantities
-    if (isNaN(quantity) || quantity < 1) {
-        return 1;
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        return null;
     }
 
     return quantity;
@@ -43,63 +40,94 @@ function getFullsetQuantity() {
 
 
 /* =========================================
-   ADD TO CART
+   DISPLAY ERROR MESSAGE
 ========================================= */
 
-function addFullsetToCart() {
-
-    const quantity = getFullsetQuantity();
-
-    // Make sure the existing cart system is available
-    if (typeof addToCart !== "function") {
-        console.error("Cart system not found. Check that main.js is loaded.");
-        return;
-    }
-
-    // Add product using the existing cart function
-    for (let i = 0; i < quantity; i++) {
-        addToCart(FULLSET_PRODUCT.id);
-    }
-
-    showFullsetMessage();
-}
-
-
-/* =========================================
-   SUCCESS MESSAGE
-========================================= */
-
-function showFullsetMessage() {
+function showFullsetMessage(message) {
 
     if (!fullsetMessage) {
         return;
     }
 
-    fullsetMessage.textContent = "Added to cart!";
+    fullsetMessage.textContent = message;
     fullsetMessage.style.display = "block";
 
 }
 
 
 /* =========================================
-   BUTTON EVENT
+   START STRIPE CHECKOUT
 ========================================= */
 
-function initializeFullsetPage() {
+async function checkoutFullset() {
 
-    if (fullsetAddButton) {
-        fullsetAddButton.addEventListener("click", addFullsetToCart);
+    const quantity = getFullsetQuantity();
+
+    if (quantity === null) {
+        showFullsetMessage("Please enter a valid quantity between 1 and 99.");
+        return;
+    }
+
+    fullsetAddButton.disabled = true;
+    fullsetAddButton.textContent = "REDIRECTING...";
+
+    if (fullsetMessage) {
+        fullsetMessage.style.display = "none";
+    }
+
+    try {
+
+        const response = await fetch("/api/checkout", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                collection: FULLSET_PRODUCT.collection,
+                quantity: quantity
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.url) {
+            throw new Error(data.error || "Unable to start checkout.");
+        }
+
+        // Redirect the customer to Stripe Checkout.
+        window.location.href = data.url;
+
+    } catch (error) {
+
+        console.error("Full Set checkout error:", error);
+
+        showFullsetMessage(
+            "Unable to start checkout. Please try again."
+        );
+
+        fullsetAddButton.disabled = false;
+        fullsetAddButton.textContent = "BUY NOW";
+
     }
 
 }
 
 
 /* =========================================
-   START FULL SET PAGE
+   INITIALIZE PAGE
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    initializeFullsetPage();
+    if (fullsetAddButton) {
+        fullsetAddButton.disabled = false;
+        fullsetAddButton.textContent = "BUY NOW";
+
+        fullsetAddButton.addEventListener("click", checkoutFullset);
+    }
 
 });

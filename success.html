@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Trophie Works</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .confirmation {
+            max-width: 650px;
+            margin: 90px auto;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .confirmation h1 {
+            margin-bottom: 15px;
+        }
+
+        .confirmation p {
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        #order-details {
+            margin: 25px 0;
+        }
+
+        .confirmation .button {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="images/TrophieIcon.png" alt="Trophie Works Logo">
+                <span>Trophie Works</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#shop">Shop</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="confirmation">
+        <h1 id="confirmation-title">Checking your payment...</h1>
+
+        <p id="confirmation-message">
+            Please wait while we confirm your order with Stripe.
+        </p>
+
+        <div id="order-details"></div>
+
+        <a href="index.html" class="button button-primary">
+            RETURN HOME
+        </a>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Trophie Works. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const title = document.getElementById("confirmation-title");
+        const message = document.getElementById("confirmation-message");
+        const details = document.getElementById("order-details");
+
+        async function verifyPayment() {
+            const params = new URLSearchParams(window.location.search);
+            const sessionId = params.get("session_id");
+
+            if (!sessionId) {
+                title.textContent = "Order Not Verified";
+                message.textContent =
+                    "We couldn't find your checkout session. Please contact us if you believe you completed payment.";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `/api/checkout?session_id=${encodeURIComponent(sessionId)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.paid) {
+                    title.textContent = "Payment Not Confirmed";
+                    message.textContent =
+                        "Stripe has not confirmed a completed payment for this session. If you just paid, please wait a moment and refresh this page.";
+                    return;
+                }
+
+                title.textContent = "Thank You for Your Order!";
+                message.textContent =
+                    "Your payment has been confirmed. Thank you for shopping with Trophie Works!";
+
+                const names = {
+                    topthree: "Top 3 Trophy Collection",
+                    fullset: "Full Set Trophy Collection"
+                };
+
+                const collectionName =
+                    names[data.collection] || "Trophy Collection";
+
+                const amount = (data.amountTotal / 100).toLocaleString(
+                    "en-US",
+                    {
+                        style: "currency",
+                        currency: (data.currency || "usd").toUpperCase()
+                    }
+                );
+
+                details.textContent =
+                    `${collectionName} · Quantity: ${data.quantity} · Total paid: ${amount}`;
+
+            } catch (error) {
+                console.error("Payment verification error:", error);
+
+                title.textContent = "Unable to Verify Payment";
+                message.textContent =
+                    "We couldn't contact our payment service. Please refresh this page or contact us if you completed payment.";
+            }
+        }
+
+        verifyPayment();
+    </script>
+
+</body>
+</html>
