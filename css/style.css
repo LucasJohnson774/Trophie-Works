@@ -1,6 +1,6 @@
 
 /* =====================================================
-   TROPHY WEBSITE - MAIN STYLESHEET
+   TROPHIE WORKS - ACCESSIBLE MAIN STYLESHEET
    ===================================================== */
 
 
@@ -11,16 +11,16 @@
 :root {
     --color-primary: #D4AF37;
     --color-gold-light: #F2D675;
-    --color-gold-dark: #AA8625;
+    --color-gold-dark: #765B12;
 
     --color-background: #FFFFFF;
     --color-surface: #F8F6F0;
     --color-surface-light: #FFFDF7;
 
     --color-text: #222222;
-    --color-text-muted: #666666;
+    --color-text-muted: #595959;
 
-    --color-border: #E5DCC5;
+    --color-border: #D5CBB4;
     --color-white: #FFFFFF;
 
     --page-width: 1200px;
@@ -68,18 +68,73 @@ h1, h2, h3, h4 {
     line-height: 1.2;
 }
 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
 
 /* =====================================================
-   SECTION 3: REUSABLE ELEMENTS
+   SECTION 3: ACCESSIBILITY FOUNDATIONS
+   ===================================================== */
+
+/* Visible keyboard focus */
+
+:focus-visible {
+    outline: 3px solid #222222;
+    outline-offset: 4px;
+}
+
+/* Skip navigation link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 1000;
+
+    padding: 12px 18px;
+
+    background: #FFFFFF;
+    color: #222222;
+
+    border: 2px solid #222222;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* Clear link hover and focus states */
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   SECTION 4: REUSABLE ELEMENTS
    ===================================================== */
 
 .button {
     display: inline-block;
     padding: 14px 28px;
+
     border-radius: var(--border-radius);
+
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
+
     transition: 0.25s ease;
     cursor: pointer;
 }
@@ -97,13 +152,13 @@ h1, h2, h3, h4 {
 }
 
 .button-secondary {
-    border: 1px solid var(--color-primary);
+    border: 1px solid var(--color-gold-dark);
     color: var(--color-gold-dark);
 }
 
 .button-secondary:hover {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-text);
 }
 
 .section-heading {
@@ -130,13 +185,15 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 4: NAVIGATION BAR
+   SECTION 5: NAVIGATION BAR
    ===================================================== */
 
 #site-header {
     width: 100%;
     background-color: var(--color-background);
+
     border-bottom: 1px solid var(--color-border);
+
     position: sticky;
     top: 0;
     z-index: 100;
@@ -157,10 +214,12 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     gap: 12px;
+
     color: var(--color-gold-dark);
     font-size: 21px;
     font-weight: bold;
     letter-spacing: 2px;
+
     white-space: nowrap;
 }
 
@@ -189,11 +248,14 @@ h1, h2, h3, h4 {
 
 .cart-link {
     padding: 9px 15px;
-    border: 1px solid var(--color-primary);
+
+    border: 1px solid var(--color-gold-dark);
     border-radius: var(--border-radius);
+
     color: var(--color-gold-dark);
     font-size: 13px;
     font-weight: bold;
+
     white-space: nowrap;
 }
 
@@ -203,7 +265,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 5: HERO SECTION
+   SECTION 6: HERO SECTION
    ===================================================== */
 
 .hero {
@@ -246,8 +308,10 @@ h1, h2, h3, h4 {
 .hero-image {
     width: 100%;
     height: 420px;
+
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
+
     border-radius: var(--border-radius);
     overflow: hidden;
 }
@@ -261,7 +325,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 6: FEATURED PRODUCTS
+   SECTION 7: FEATURED PRODUCTS
    ===================================================== */
 
 .featured-products {
@@ -278,6 +342,7 @@ h1, h2, h3, h4 {
 .product-grid {
     max-width: 900px;
     margin: auto;
+
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
@@ -285,22 +350,26 @@ h1, h2, h3, h4 {
 
 .product-card {
     background-color: var(--color-background);
+
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
+
     overflow: hidden;
     transition: 0.25s ease;
 }
 
 .product-card:hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-gold-dark);
     transform: translateY(-5px);
 }
 
 .product-card img {
     width: 100%;
     height: 270px;
+
     object-fit: contain;
     padding: 15px;
+
     background-color: var(--color-surface-light);
 }
 
@@ -329,7 +398,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 7: TROPHY SHOWCASE CAROUSEL
+   SECTION 8: TROPHY SHOWCASE CAROUSEL
    ===================================================== */
 
 #trophy-showcase {
@@ -365,8 +434,9 @@ h1, h2, h3, h4 {
     justify-content: center;
     justify-self: center;
 
-    border: 2px solid var(--color-primary);
+    border: 2px solid var(--color-gold-dark);
     border-radius: 50%;
+
     background: var(--color-white);
     color: var(--color-gold-dark);
 
@@ -377,7 +447,13 @@ h1, h2, h3, h4 {
 
 .trophy-carousel-arrow:hover {
     background: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-text);
+}
+
+.trophy-carousel-arrow:disabled,
+.trophy-carousel-indicators button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .trophy-carousel-content {
@@ -421,10 +497,13 @@ h1, h2, h3, h4 {
 #trophy-carousel-image {
     width: 170px !important;
     height: 220px !important;
+
     min-width: 170px !important;
     min-height: 220px !important;
+
     max-width: 170px !important;
     max-height: 220px !important;
+
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -451,6 +530,8 @@ h1, h2, h3, h4 {
     font-weight: bold;
 }
 
+/* Larger clickable indicators */
+
 .trophy-carousel-indicators {
     display: flex;
     justify-content: center;
@@ -459,22 +540,39 @@ h1, h2, h3, h4 {
 }
 
 .trophy-carousel-indicators button {
-    width: 10px;
-    height: 10px;
+    width: 24px;
+    height: 24px;
     padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border: none;
     border-radius: 50%;
-    background: var(--color-border);
+
+    background: transparent;
     cursor: pointer;
 }
 
-.trophy-carousel-indicators button.active {
-    background: var(--color-primary);
+.trophy-carousel-indicators button::after {
+    content: "";
+
+    display: block;
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: var(--color-border);
+}
+
+.trophy-carousel-indicators button.active::after {
+    background: var(--color-gold-dark);
 }
 
 
 /* =====================================================
-   SECTION 8: WHY CHOOSE US
+   SECTION 9: WHY CHOOSE US
    ===================================================== */
 
 .features {
@@ -491,14 +589,16 @@ h1, h2, h3, h4 {
 
 .feature-card {
     background-color: var(--color-surface);
+
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
+
     padding: 35px 25px;
     transition: 0.25s ease;
 }
 
 .feature-card:hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-gold-dark);
 }
 
 .feature-card h3 {
@@ -514,7 +614,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 9: FULL COLLECTION
+   SECTION 10: FULL COLLECTION
    ===================================================== */
 
 .collection {
@@ -532,6 +632,7 @@ h1, h2, h3, h4 {
     max-width: 550px;
     height: 380px;
     margin-left: auto;
+
     border-radius: var(--border-radius);
     overflow: hidden;
 }
@@ -563,12 +664,13 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 10: FINAL CALL TO ACTION
+   SECTION 11: FINAL CALL TO ACTION
    ===================================================== */
 
 .call-to-action {
     text-align: center;
     padding: 100px 30px;
+
     background-color: var(--color-background);
     border-top: 1px solid var(--color-border);
 }
@@ -585,7 +687,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 11: FOOTER
+   SECTION 12: FOOTER
    ===================================================== */
 
 #site-footer {
@@ -643,15 +745,17 @@ h1, h2, h3, h4 {
     max-width: var(--page-width);
     margin: auto;
     padding-top: 20px;
+
     border-top: 1px solid var(--color-border);
     text-align: center;
+
     color: var(--color-text-muted);
     font-size: 12px;
 }
 
 
 /* =====================================================
-   SECTION 12: TABLET RESPONSIVENESS
+   SECTION 13: TABLET RESPONSIVENESS
    ===================================================== */
 
 @media (max-width: 850px) {
@@ -695,7 +799,7 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 13: MOBILE RESPONSIVENESS
+   SECTION 14: MOBILE RESPONSIVENESS
    ===================================================== */
 
 @media (max-width: 600px) {
@@ -708,6 +812,7 @@ h1, h2, h3, h4 {
     .nav-links {
         order: 3;
         width: 100%;
+
         justify-content: center;
         gap: 20px;
         flex-wrap: wrap;
@@ -762,6 +867,7 @@ h1, h2, h3, h4 {
     .trophy-carousel {
         max-width: 350px;
         height: 280px;
+
         grid-template-columns: 35px 220px 35px;
         grid-template-rows: 280px;
         gap: 5px;
@@ -781,8 +887,10 @@ h1, h2, h3, h4 {
     #trophy-carousel-image {
         width: 145px !important;
         height: 190px !important;
+
         min-width: 145px !important;
         min-height: 190px !important;
+
         max-width: 145px !important;
         max-height: 190px !important;
     }
@@ -809,13 +917,13 @@ h1, h2, h3, h4 {
 
 
 /* =====================================================
-   SECTION 14: SMALL MOBILE SCREENS
+   SECTION 15: SMALL MOBILE SCREENS
    ===================================================== */
 
 @media (max-width: 380px) {
 
     .trophy-carousel {
-        grid-template-columns: 30px 190px 30px;
+        grid-template-columns: 30px minmax(0, 190px) 30px;
         max-width: 260px;
     }
 
@@ -833,5 +941,250 @@ h1, h2, h3, h4 {
 
     .nav-links {
         gap: 12px;
+    }
+}
+
+
+/* =====================================================
+   ABOUT US PAGE
+===================================================== */
+
+.about-section {
+    min-height: 600px;
+    padding: 100px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-surface);
+}
+
+.about-content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+
+    padding: 60px;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    text-align: center;
+}
+
+.about-content h1 {
+    font-size: clamp(34px, 5vw, 48px);
+    margin: 15px 0 25px;
+}
+
+.about-description {
+    max-width: 600px;
+    margin: 0 auto 25px;
+
+    color: var(--color-text-muted);
+    font-size: 17px;
+}
+
+.about-divider {
+    width: 70px;
+    height: 3px;
+
+    margin: 35px auto;
+
+    background-color: var(--color-primary);
+}
+
+.about-content h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.about-content > p:not(.section-label) {
+    color: var(--color-text-muted);
+    margin-bottom: 25px;
+}
+
+.about-content .button {
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   CONTACT PAGE
+===================================================== */
+
+.contact-hero {
+    padding: 90px 30px 75px;
+    text-align: center;
+    background-color: var(--color-surface);
+}
+
+.contact-hero-content {
+    max-width: 680px;
+    margin: auto;
+}
+
+.contact-hero h1 {
+    font-size: clamp(42px, 6vw, 60px);
+    margin: 15px 0 20px;
+    letter-spacing: -1.5px;
+}
+
+.contact-hero-content > p:last-child {
+    max-width: 550px;
+    margin: auto;
+    color: var(--color-text-muted);
+    font-size: 17px;
+}
+
+.contact-main {
+    max-width: 950px;
+    margin: auto;
+    padding: 75px 30px 90px;
+}
+
+.contact-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 55px 45px;
+
+    text-align: center;
+
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+}
+
+.contact-card-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background-color: var(--color-surface);
+
+    color: var(--color-gold-dark);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.contact-card h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.contact-card > p:not(.section-label) {
+    max-width: 430px;
+    margin: 0 auto 25px;
+
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.contact-card .button {
+    margin-top: 5px;
+}
+
+.contact-help {
+    max-width: 650px;
+    margin: 55px auto 0;
+    text-align: center;
+}
+
+.contact-help h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.contact-help p {
+    max-width: 520px;
+    margin: 0 auto 15px;
+
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.contact-text-link {
+    color: var(--color-gold-dark);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+    .contact-hero {
+        padding: 65px 20px 55px;
+    }
+
+    .contact-main {
+        padding: 50px 18px 65px;
+    }
+
+    .contact-card {
+        padding: 40px 22px;
+    }
+
+    .contact-card h2 {
+        font-size: 23px;
+    }
+
+    .contact-help {
+        margin-top: 40px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .about-section {
+        min-height: 500px;
+        padding: 50px 18px;
+    }
+
+    .about-content {
+        padding: 35px 22px;
+    }
+
+    .about-content h2 {
+        font-size: 23px;
+    }
+
+    .about-description {
+        font-size: 15px;
+    }
+}
+
+/* =====================================================
+   SECTION 16: REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .button-primary:hover,
+    .product-card:hover {
+        transform: none;
     }
 }

@@ -10,83 +10,80 @@
 
     <meta name="description" content="Unique fantasy football trophy collections for champions, losers, and everyone in between.">
 
+    <link rel="icon" type="image/png" href="images/Icon.png">
+
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
-    <!-- =================================
-         SECTION 1: NAVIGATION
-    ================================== -->
+    <!-- SKIP LINK -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    <!-- NAVIGATION -->
 
     <header id="site-header">
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
             <a href="index.html" class="logo">
-                <img src="images/Icon.png" alt="Business Logo">
+                <img src="images/Icon.png" alt="">
                 <span>Trophie Works</span>
             </a>
 
             <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="shop.html">Shop</a>
-                <a href="about.html">About</a>
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About Us</a>
                 <a href="contact.html">Contact</a>
             </div>
-
-            <a href="cart.html" class="cart-link">
-                Cart
-                <span class="cart-count">0</span>
-            </a>
 
         </nav>
 
     </header>
 
 
-    <main>
+    <main id="main-content">
 
-<!-- =================================
-     SECTION 2: HERO
-================================== -->
+        <!-- HERO -->
 
-<section id="hero-section" class="hero">
+        <section id="hero-section" class="hero">
 
-    <div class="hero-content">
+            <div class="hero-content">
 
-        <p class="hero-label">
-            THE ULTIMATE FANTASY FOOTBALL TROPHIES
-        </p>
+                <p class="hero-label">
+                    THE ULTIMATE FANTASY FOOTBALL TROPHIES
+                </p>
 
-        <h1>LAST PLACE DESERVES SOMETHING SPECIAL.</h1>
+                <h1>LAST PLACE DESERVES SOMETHING SPECIAL.</h1>
 
-        <p class="hero-description">
-            Six unique trophies. Two collections.
-            Something for everyone in your fantasy league.
-        </p>
+                <p class="hero-description">
+                    Six unique trophies. Two collections.
+                    Something for everyone in your fantasy league.
+                </p>
 
-        <a href="#featured-section" class="button button-primary">
-            EXPLORE THE COLLECTIONS
-        </a>
+                <a href="#featured-section" class="button button-primary">
+                    EXPLORE THE COLLECTIONS
+                </a>
 
-    </div>
+            </div>
 
-    <div class="hero-image">
+            <div class="hero-image">
 
-        <img
-            src="images/products/FullSet.jpg"
-            alt="Complete fantasy football trophy collection"
-        >
+                <img
+                    src="images/products/FullSet.jpg"
+                    alt="The complete collection of six Trophie Works fantasy football trophies"
+                >
 
-    </div>
+            </div>
 
-</section>
+        </section>
 
-        <!-- =================================
-             SECTION 3: TWO COLLECTIONS
-        ================================== -->
+
+        <!-- TWO COLLECTIONS -->
 
         <section id="featured-section" class="featured-products">
 
@@ -106,15 +103,14 @@
 
             <div class="product-grid">
 
-                <!-- TOP THREE COLLECTION -->
-
                 <article class="product-card">
 
                     <a href="topthree.html">
 
                         <img
                             src="images/products/TopThree.jpg"
-                            alt="Top Three fantasy football trophy collection"
+                            alt="The Top Three collection featuring first, second, and third place trophies"
+                            loading="lazy"
                         >
 
                         <h3>The Top Three Trophy Set</h3>
@@ -127,7 +123,7 @@
                         podium position.
                     </p>
 
-                    <p class="product-price">Coming Soon</p>
+                    <p class="product-price">$29.99</p>
 
                     <a href="topthree.html" class="button button-secondary">
                         EXPLORE TOP THREE
@@ -136,15 +132,14 @@
                 </article>
 
 
-                <!-- COMPLETE COLLECTION -->
-
                 <article class="product-card">
 
                     <a href="fullset.html">
 
                         <img
                             src="images/products/FullSet.jpg"
-                            alt="Complete six-trophy fantasy football collection"
+                            alt="All six trophies included in the Complete Trophy Set"
+                            loading="lazy"
                         >
 
                         <h3>The Complete Trophy Set</h3>
@@ -157,7 +152,7 @@
                         the cursed, and everyone in between.
                     </p>
 
-                    <p class="product-price">Coming Soon</p>
+                    <p class="product-price">$49.99</p>
 
                     <a href="fullset.html" class="button button-secondary">
                         EXPLORE FULL SET
@@ -170,17 +165,21 @@
         </section>
 
 
-        <!-- =================================
-             SECTION 4: TROPHY CAROUSEL
-        ================================== -->
+        <!-- TROPHY CAROUSEL -->
 
-        <section id="trophy-showcase" class="trophy-showcase">
+        <section
+            id="trophy-showcase"
+            class="trophy-showcase"
+            aria-labelledby="trophy-showcase-heading"
+        >
 
             <div class="section-heading">
 
                 <p class="section-label">MEET THE TROPHIES</p>
 
-                <h2>SIX TROPHIES. SIX STORIES.</h2>
+                <h2 id="trophy-showcase-heading">
+                    SIX TROPHIES. SIX STORIES.
+                </h2>
 
                 <p>
                     Every fantasy league has its champions,
@@ -191,38 +190,40 @@
             </div>
 
 
-            <!-- CAROUSEL -->
-
             <div class="trophy-carousel">
-
-                <!-- PREVIOUS BUTTON -->
 
                 <button
                     type="button"
                     class="trophy-carousel-arrow"
                     id="trophy-previous"
-                    aria-label="Previous trophy"
+                    aria-label="Show previous trophy"
+                    aria-controls="trophy-carousel-content"
                 >
                     &#10094;
                 </button>
 
 
-                <!-- TROPHY DISPLAY -->
-
-                <div class="trophy-carousel-content">
+                <div
+                    class="trophy-carousel-content"
+                    id="trophy-carousel-content"
+                >
 
                     <div class="trophy-carousel-image">
 
                         <img
                             id="trophy-carousel-image"
                             src="images/products/FirstPlaceTrophie.jpg"
-                            alt="First Place Trophy"
+                            alt="First place trophy"
                         >
 
                     </div>
 
 
-                    <div class="trophy-carousel-info">
+                    <div
+                        class="trophy-carousel-info"
+                        aria-live="polite"
+                        aria-atomic="true"
+                    >
 
                         <p class="section-label">
                             TROPHY <span id="trophy-current-number">1</span> OF 6
@@ -241,13 +242,12 @@
                 </div>
 
 
-                <!-- NEXT BUTTON -->
-
                 <button
                     type="button"
                     class="trophy-carousel-arrow"
                     id="trophy-next"
-                    aria-label="Next trophy"
+                    aria-label="Show next trophy"
+                    aria-controls="trophy-carousel-content"
                 >
                     &#10095;
                 </button>
@@ -255,28 +255,67 @@
             </div>
 
 
-            <!-- CAROUSEL INDICATORS -->
-
             <div
                 class="trophy-carousel-indicators"
                 id="trophy-carousel-indicators"
-                aria-label="Trophy selection"
+                role="group"
+                aria-label="Choose a trophy to view"
             >
 
-                <button type="button" aria-label="Show trophy 1" class="trophy-carousel-indicator active"></button>
-                <button type="button" aria-label="Show trophy 2" class="trophy-carousel-indicator"></button>
-                <button type="button" aria-label="Show trophy 3" class="trophy-carousel-indicator"></button>
-                <button type="button" aria-label="Show trophy 4" class="trophy-carousel-indicator"></button>
-                <button type="button" aria-label="Show trophy 5" class="trophy-carousel-indicator"></button>
-                <button type="button" aria-label="Show trophy 6" class="trophy-carousel-indicator"></button>
+                <button
+                    type="button"
+                    aria-label="Show trophy 1: First Place"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="true"
+                    class="trophy-carousel-indicator active"
+                ></button>
+
+                <button
+                    type="button"
+                    aria-label="Show trophy 2"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="false"
+                    class="trophy-carousel-indicator"
+                ></button>
+
+                <button
+                    type="button"
+                    aria-label="Show trophy 3"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="false"
+                    class="trophy-carousel-indicator"
+                ></button>
+
+                <button
+                    type="button"
+                    aria-label="Show trophy 4"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="false"
+                    class="trophy-carousel-indicator"
+                ></button>
+
+                <button
+                    type="button"
+                    aria-label="Show trophy 5"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="false"
+                    class="trophy-carousel-indicator"
+                ></button>
+
+                <button
+                    type="button"
+                    aria-label="Show trophy 6"
+                    aria-controls="trophy-carousel-content"
+                    aria-pressed="false"
+                    class="trophy-carousel-indicator"
+                ></button>
 
             </div>
 
         </section>
 
-        <!-- =================================
-             SECTION 6: COMPLETE COLLECTION
-        ================================== -->
+
+        <!-- COMPLETE COLLECTION -->
 
         <section id="collection-section" class="collection">
 
@@ -284,7 +323,7 @@
 
                 <img
                     src="images/products/FullSet.jpg"
-                    alt="All six fantasy football trophies"
+                    alt="All six trophies in the Complete Trophy Set"
                     loading="lazy"
                 >
 
@@ -316,29 +355,10 @@
 
         </section>
 
-
-        <!-- =================================
-             SECTION 7: FINAL CALL TO ACTION
-        ================================== -->
-
-        <section id="cta-section" class="call-to-action">
-
-            <h2>MAKE YOUR LEAGUE LEGENDARY.</h2>
-
-            <p>The season ends. The trophies stay.</p>
-
-            <a href="#featured-section" class="button button-primary">
-                EXPLORE THE COLLECTIONS
-            </a>
-
-        </section>
-
     </main>
 
 
-    <!-- =================================
-         SECTION 8: FOOTER
-    ================================== -->
+    <!-- FOOTER -->
 
     <footer id="site-footer">
 
@@ -346,7 +366,7 @@
 
             <div class="footer-brand">
 
-                <h3>YOUR BRAND</h3>
+                <h2>TROPHIE WORKS</h2>
 
                 <p>
                     Unique trophies for unforgettable leagues.
@@ -357,22 +377,11 @@
 
             <div class="footer-links">
 
-                <h4>EXPLORE</h4>
+                <h2>QUICK LINKS</h2>
 
-                <a href="shop.html">Shop</a>
                 <a href="about.html">About Us</a>
                 <a href="contact.html">Contact</a>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h4>CUSTOMER SUPPORT</h4>
-
-                <a href="shipping.html">Shipping Information</a>
                 <a href="returns.html">Returns</a>
-                <a href="contact.html">Get Help</a>
 
             </div>
 
@@ -381,7 +390,7 @@
 
         <div class="footer-bottom">
 
-            <p>&copy; 2026 YOUR BRAND. All rights reserved.</p>
+            <p>&copy; 2026 Trophie Works. All rights reserved.</p>
 
         </div>
 

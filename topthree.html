@@ -1,12 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Top 3 Trophy Collection | Trophie Works</title>
 
+    <meta name="description" content="Explore the Trophie Works Top 3 Trophy Collection, featuring trophies for first, second, and third place.">
+
+    <link rel="icon" type="image/png" href="images/Icon.png">
     <link rel="stylesheet" href="css/style.css">
 
     <style>
@@ -84,39 +88,56 @@
 
 <body>
 
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
     <header id="site-header">
-        <nav class="navbar">
+
+        <nav class="navbar" aria-label="Main navigation">
+
             <a href="index.html" class="logo">
-                <img src="images/TrophieIcon.png" alt="Trophie Works Logo">
+                <img src="images/TrophieIcon.png" alt="">
                 <span>Trophie Works</span>
             </a>
 
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="index.html#shop">Shop</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="index.html#featured-section">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
             </div>
+
         </nav>
+
     </header>
 
-    <main class="topthree-page">
+
+    <main class="topthree-page" id="main-content">
 
         <div class="topthree-container">
 
             <div>
+
                 <img
                     class="topthree-image"
                     src="images/products/TopThree.jpg"
-                    alt="Top 3 Trophy Collection"
+                    alt="The Top 3 collection featuring first, second, and third place trophies"
                 >
+
             </div>
 
-            <section class="topthree-info">
 
-                <h1>Top 3 Trophy Collection</h1>
+            <section class="topthree-info" aria-labelledby="product-heading">
 
-                <p class="topthree-price">$29.99</p>
+                <h1 id="product-heading">
+                    Top 3 Trophy Collection
+                </h1>
+
+                <p class="topthree-price">
+                    $29.99
+                </p>
 
                 <p class="topthree-description">
                     Celebrate the top three finishers with a collection
@@ -132,11 +153,17 @@
                     class="button button-primary"
                     id="checkout-button"
                     type="button"
+                    aria-describedby="checkout-message"
                 >
                     BUY NOW
                 </button>
 
-                <p id="checkout-message" role="alert"></p>
+                <p
+                    id="checkout-message"
+                    role="alert"
+                    aria-atomic="true"
+                    hidden
+                ></p>
 
             </section>
 
@@ -144,9 +171,13 @@
 
     </main>
 
-    <footer>
+
+    <footer id="site-footer">
+
         <p>&copy; 2026 Trophie Works. All rights reserved.</p>
+
     </footer>
+
 
     <script>
         const checkoutButton = document.getElementById("checkout-button");
@@ -156,7 +187,8 @@
 
             checkoutButton.disabled = true;
             checkoutButton.textContent = "REDIRECTING...";
-            checkoutMessage.style.display = "none";
+            checkoutMessage.hidden = true;
+            checkoutMessage.textContent = "";
 
             try {
 
@@ -186,7 +218,7 @@
                 checkoutMessage.textContent =
                     "Unable to start checkout. Please try again.";
 
-                checkoutMessage.style.display = "block";
+                checkoutMessage.hidden = false;
 
                 checkoutButton.disabled = false;
                 checkoutButton.textContent = "BUY NOW";

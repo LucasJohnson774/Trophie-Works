@@ -8,6 +8,10 @@
 
     <title>Full Set Trophy Collection | Trophie Works</title>
 
+    <meta name="description" content="Explore the complete Trophie Works collection, featuring all six unique fantasy football trophies.">
+
+    <link rel="icon" type="image/png" href="images/Icon.png">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/fullset.css">
 
@@ -17,32 +21,44 @@
 
 <body>
 
+    <!-- SKIP LINK -->
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
     <!-- NAVIGATION -->
 
     <header id="site-header">
-        <nav class="navbar">
+
+        <nav class="navbar" aria-label="Main navigation">
 
             <a href="index.html" class="logo">
-                <img src="images/TrophieIcon.png" alt="Trophie Works Logo">
+                <img src="images/TrophieIcon.png" alt="">
                 <span>Trophie Works</span>
             </a>
 
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="index.html#shop">Shop</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="index.html#featured-section">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
             </div>
 
         </nav>
+
     </header>
 
 
     <!-- MAIN PRODUCT SECTION -->
 
-    <main class="fullset-page">
+    <main class="fullset-page" id="main-content">
 
-        <section class="fullset-product">
+        <section
+            class="fullset-product"
+            aria-labelledby="product-heading"
+        >
 
             <!-- PRODUCT IMAGE -->
 
@@ -51,39 +67,49 @@
                 <img
                     class="fullset-main-image"
                     src="images/products/FullSet.jpg"
-                    alt="Complete Full Set Trophy Collection"
+                    alt="Complete collection showing all six Trophie Works trophies"
                 >
 
-                <div class="fullset-gallery-grid">
+                <div
+                    class="fullset-gallery-grid"
+                    role="group"
+                    aria-label="Individual trophies included in the collection"
+                >
 
                     <img
                         src="images/products/FirstPlaceTrophie.jpg"
                         alt="First Place Trophy"
+                        loading="lazy"
                     >
 
                     <img
                         src="images/products/SecondPlaceTrophie.jpg"
                         alt="Second Place Trophy"
+                        loading="lazy"
                     >
 
                     <img
                         src="images/products/ThirdPlaceTrophie.jpg"
                         alt="Third Place Trophy"
+                        loading="lazy"
                     >
 
                     <img
                         src="images/products/LastPlaceTrophie.jpg"
                         alt="Last Place Trophy"
+                        loading="lazy"
                     >
 
                     <img
                         src="images/products/LuckyTrophie.jpg"
                         alt="Lucky Trophy"
+                        loading="lazy"
                     >
 
                     <img
                         src="images/products/UnluckyTrophie.jpg"
                         alt="Cursed Trophy"
+                        loading="lazy"
                     >
 
                 </div>
@@ -97,7 +123,9 @@
 
                 <p class="fullset-label">COMPLETE COLLECTION</p>
 
-                <h1>Full Set Trophy Collection</h1>
+                <h1 id="product-heading">
+                    Full Set Trophy Collection
+                </h1>
 
                 <p class="fullset-description">
                     The complete trophy collection. Celebrate every
@@ -134,16 +162,24 @@
 
                 <div class="fullset-quantity-section">
 
-                    <label for="fullset-quantity">Quantity</label>
+                    <label for="fullset-quantity">
+                        Quantity
+                    </label>
 
                     <input
                         type="number"
                         id="fullset-quantity"
+                        name="quantity"
                         value="1"
                         min="1"
                         max="99"
                         step="1"
+                        aria-describedby="quantity-help"
                     >
+
+                    <p id="quantity-help">
+                        Choose between 1 and 99 sets.
+                    </p>
 
                 </div>
 
@@ -154,6 +190,7 @@
                     class="fullset-add-cart"
                     id="fullset-add-cart"
                     type="button"
+                    aria-describedby="fullset-message"
                 >
                     BUY NOW
                 </button>
@@ -161,7 +198,8 @@
                 <p
                     id="fullset-message"
                     role="alert"
-                    style="display: none;"
+                    aria-atomic="true"
+                    hidden
                 ></p>
 
                 <p class="fullset-checkout-note">

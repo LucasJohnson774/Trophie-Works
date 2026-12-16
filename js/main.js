@@ -14,7 +14,7 @@
 
 const WEBSITE_SETTINGS = {
 
-    businessName: "YOUR BRAND",
+    businessName: "TROPHIE WORKS",
 
     currency: "$"
 
@@ -47,7 +47,6 @@ function initializeNavigation() {
     if (!header) return;
 
     // Navigation is currently handled by HTML links.
-    // Additional navigation features can go here later.
 
 }
 
@@ -111,7 +110,6 @@ function initializeTrophyCarousel() {
 
     const indicators = getElements(".trophy-carousel-indicator");
 
-    // Stop if this carousel does not exist on the page.
     if (
         !image ||
         !title ||
@@ -123,10 +121,13 @@ function initializeTrophyCarousel() {
     }
 
     let currentTrophy = 0;
+    let isTransitioning = false;
+
+    const TRANSITION_DELAY = 700;
 
 
-    // Display a trophy.
-    function showTrophy(index) {
+    // Update the trophy information.
+    function updateTrophy(index) {
 
         currentTrophy = index;
 
@@ -143,7 +144,6 @@ function initializeTrophyCarousel() {
                 `${currentTrophy + 1} / ${TROPHY_CAROUSEL_DATA.length}`;
         }
 
-        // Update indicator buttons.
         indicators.forEach((indicator, i) => {
 
             indicator.classList.toggle(
@@ -157,6 +157,56 @@ function initializeTrophyCarousel() {
             );
 
         });
+
+    }
+
+
+    // Change to another trophy with a protected transition.
+    function showTrophy(index) {
+
+        // Prevent rapid clicking.
+        if (isTransitioning || index === currentTrophy) {
+            return;
+        }
+
+        isTransitioning = true;
+
+        // Disable controls during the transition.
+        previousButton.disabled = true;
+        nextButton.disabled = true;
+
+        indicators.forEach(indicator => {
+            indicator.disabled = true;
+        });
+
+        // Fade out the current trophy.
+        image.classList.add("carousel-fading");
+
+
+        setTimeout(() => {
+
+            // Update the displayed trophy.
+            updateTrophy(index);
+
+            // Fade the new trophy back in.
+            image.classList.remove("carousel-fading");
+
+
+            // Allow another change after the transition.
+            setTimeout(() => {
+
+                isTransitioning = false;
+
+                previousButton.disabled = false;
+                nextButton.disabled = false;
+
+                indicators.forEach(indicator => {
+                    indicator.disabled = false;
+                });
+
+            }, TRANSITION_DELAY);
+
+        }, TRANSITION_DELAY);
 
     }
 
@@ -200,7 +250,7 @@ function initializeTrophyCarousel() {
 
 
     // Display the first trophy when the page loads.
-    showTrophy(0);
+    updateTrophy(0);
 
 }
 

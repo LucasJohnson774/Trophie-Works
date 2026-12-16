@@ -1,11 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Order Confirmation | Trophie Works</title>
+
+    <meta name="description" content="Your Trophie Works order confirmation and payment status.">
+
+    <link rel="icon" type="image/png" href="images/Icon.png">
     <link rel="stylesheet" href="css/style.css">
+
     <style>
         .confirmation {
             max-width: 650px;
@@ -33,56 +40,111 @@
         }
     </style>
 </head>
+
 <body>
 
+    <!-- SKIP LINK -->
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+
+    <!-- NAVIGATION -->
+
     <header id="site-header">
-        <nav class="navbar">
+
+        <nav class="navbar" aria-label="Main navigation">
+
             <a href="index.html" class="logo">
-                <img src="images/TrophieIcon.png" alt="Trophie Works Logo">
+                <img src="images/TrophieIcon.png" alt="">
                 <span>Trophie Works</span>
             </a>
+
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="index.html#shop">Shop</a>
+                <a href="index.html#featured-section">Shop</a>
             </div>
+
         </nav>
+
     </header>
 
-    <main class="confirmation">
-        <h1 id="confirmation-title">Checking your payment...</h1>
 
-        <p id="confirmation-message">
+    <!-- MAIN CONTENT -->
+
+    <main class="confirmation" id="main-content">
+
+        <h1 id="confirmation-title">
+            Checking your payment...
+        </h1>
+
+        <p
+            id="confirmation-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
             Please wait while we confirm your order with Stripe.
         </p>
 
-        <div id="order-details"></div>
+
+        <section
+            id="order-details-section"
+            aria-labelledby="order-details-heading"
+            hidden
+        >
+
+            <h2 id="order-details-heading">
+                Order Details
+            </h2>
+
+            <p id="order-details"></p>
+
+        </section>
+
 
         <a href="index.html" class="button button-primary">
             RETURN HOME
         </a>
+
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer class="site-footer">
+
         <p>&copy; 2026 Trophie Works. All rights reserved.</p>
+
     </footer>
+
+
+    <!-- PAYMENT VERIFICATION -->
 
     <script>
         const title = document.getElementById("confirmation-title");
         const message = document.getElementById("confirmation-message");
         const details = document.getElementById("order-details");
+        const detailsSection = document.getElementById("order-details-section");
 
         async function verifyPayment() {
+
             const params = new URLSearchParams(window.location.search);
             const sessionId = params.get("session_id");
 
             if (!sessionId) {
+
                 title.textContent = "Order Not Verified";
+
                 message.textContent =
                     "We couldn't find your checkout session. Please contact us if you believe you completed payment.";
+
                 return;
             }
 
             try {
+
                 const response = await fetch(
                     `/api/checkout?session_id=${encodeURIComponent(sessionId)}`
                 );
@@ -90,13 +152,17 @@
                 const data = await response.json();
 
                 if (!response.ok || !data.paid) {
+
                     title.textContent = "Payment Not Confirmed";
+
                     message.textContent =
                         "Stripe has not confirmed a completed payment for this session. If you just paid, please wait a moment and refresh this page.";
+
                     return;
                 }
 
                 title.textContent = "Thank You for Your Order!";
+
                 message.textContent =
                     "Your payment has been confirmed. Thank you for shopping with Trophie Works!";
 
@@ -119,13 +185,19 @@
                 details.textContent =
                     `${collectionName} · Quantity: ${data.quantity} · Total paid: ${amount}`;
 
+                detailsSection.hidden = false;
+
             } catch (error) {
+
                 console.error("Payment verification error:", error);
 
                 title.textContent = "Unable to Verify Payment";
+
                 message.textContent =
                     "We couldn't contact our payment service. Please refresh this page or contact us if you completed payment.";
+
             }
+
         }
 
         verifyPayment();
@@ -133,3 +205,4 @@
 
 </body>
 </html>
+
